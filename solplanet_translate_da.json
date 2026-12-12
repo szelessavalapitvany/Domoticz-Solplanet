@@ -1,6 +1,6 @@
 {
     "Solar production": "Solcelleproduktion",
-    "Daily solar production": "Daglig produktion",
+    "Daily solar production": "Daglig solcelleproduktion",
     "Inverter temperature": "Invertertemperatur",
     "Inverter operating hours": "Inverterens driftstimer",
     "Network frequency": "Netfrekvens",
@@ -22,7 +22,7 @@
     "Total DC power": "Samlet DC-effekt",
     "Inverter model": "Invertermodel",
     "Inverter serial number": "Inverterens serienummer",
-    "Inverter rated power": "Inverterens mærkeeffekt",
+    "Inverter rated power": "Inverterens nominelle effekt",
     "Inverter status": "Inverterstatus",
     "Grid import": "Import fra elnettet",
     "Grid export": "Eksport til elnettet",
@@ -30,11 +30,13 @@
     "Daily grid export": "Daglig eksport",
     "Grid import power": "Importeffekt",
     "Grid export power": "Eksporteffekt",
-    "Instantaneous consumption": "Aktuelt forbrug",
-    "Instantaneous self-consumption": "Aktuelt egetforbrug",
+    "Instantaneous consumption": "Øjeblikkeligt forbrug",
+    "Instantaneous self-consumption": "Øjeblikkeligt egetforbrug",
     "Self-consumption ratio": "Egetforbrugsandel",
     "Self-sufficiency ratio": "Selvforsyningsgrad",
     "Inverter efficiency": "Inverterens virkningsgrad",
     "No error": "Ingen fejl",
-    "Inverter error code": "Inverterens fejlkode"
+    "Inverter error code": "Inverterens fejlkode",
+    "Night standby": "Natlig standby",
+    "Communication error": "Kommunikationsfejl"
 }

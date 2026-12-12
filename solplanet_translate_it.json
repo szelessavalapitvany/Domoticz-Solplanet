@@ -1,8 +1,8 @@
 {
     "Solar production": "Produzione solare",
-    "Daily solar production": "Produzione giornaliera",
-    "Inverter temperature": "Temperatura dell’inverter",
-    "Inverter operating hours": "Ore di funzionamento dell’inverter",
+    "Daily solar production": "Produzione solare giornaliera",
+    "Inverter temperature": "Temperatura inverter",
+    "Inverter operating hours": "Ore di funzionamento inverter",
     "Network frequency": "Frequenza di rete",
     "Apparent power": "Potenza apparente",
     "Reactive power": "Potenza reattiva",
@@ -20,10 +20,10 @@
     "MPPT 1 power": "Potenza MPPT 1",
     "MPPT 2 power": "Potenza MPPT 2",
     "Total DC power": "Potenza CC totale",
-    "Inverter model": "Modello dell’inverter",
-    "Inverter serial number": "Numero di serie dell’inverter",
-    "Inverter rated power": "Potenza nominale dell’inverter",
-    "Inverter status": "Stato dell’inverter",
+    "Inverter model": "Modello inverter",
+    "Inverter serial number": "Numero di serie inverter",
+    "Inverter rated power": "Potenza nominale inverter",
+    "Inverter status": "Stato inverter",
     "Grid import": "Prelievo dalla rete",
     "Grid export": "Immissione in rete",
     "Daily grid import": "Prelievo giornaliero",
@@ -34,7 +34,9 @@
     "Instantaneous self-consumption": "Autoconsumo istantaneo",
     "Self-consumption ratio": "Percentuale di autoconsumo",
     "Self-sufficiency ratio": "Percentuale di autosufficienza",
-    "Inverter efficiency": "Rendimento dell’inverter",
+    "Inverter efficiency": "Rendimento inverter",
     "No error": "Nessun errore",
-    "Inverter error code": "Codice di errore dell’inverter"
+    "Inverter error code": "Codice errore inverter",
+    "Night standby": "Standby notturno",
+    "Communication error": "Errore di comunicazione"
 }

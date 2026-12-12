@@ -1,6 +1,6 @@
 {
     "Solar production": "Solcelleproduksjon",
-    "Daily solar production": "Daglig produksjon",
+    "Daily solar production": "Daglig solcelleproduksjon",
     "Inverter temperature": "Vekselrettertemperatur",
     "Inverter operating hours": "Vekselretterens driftstimer",
     "Network frequency": "Nettfrekvens",
@@ -36,5 +36,7 @@
     "Self-sufficiency ratio": "Selvforsyningsgrad",
     "Inverter efficiency": "Vekselretterens virkningsgrad",
     "No error": "Ingen feil",
-    "Inverter error code": "Vekselretterens feilkode"
+    "Inverter error code": "Vekselretterens feilkode",
+    "Night standby": "Nattstandby",
+    "Communication error": "Kommunikasjonsfeil"
 }

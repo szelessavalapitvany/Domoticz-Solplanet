@@ -36,5 +36,7 @@
     "Self-sufficiency ratio": "Önellátottság aránya",
     "Inverter efficiency": "Inverter hatásfoka",
     "No error": "Nincs hiba",
-    "Inverter error code": "Inverter hibakódja"
+    "Inverter error code": "Inverter hibakódja",
+    "Night standby": "Éjszakai készenlét",
+    "Communication error": "Kommunikációs hiba"
 }

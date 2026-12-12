@@ -1,6 +1,6 @@
 {
-    "Solar production": "Solelproduktion",
-    "Daily solar production": "Dagsproduktion",
+    "Solar production": "Solcellsproduktion",
+    "Daily solar production": "Daglig solcellsproduktion",
     "Inverter temperature": "Växelriktarens temperatur",
     "Inverter operating hours": "Växelriktarens drifttimmar",
     "Network frequency": "Nätfrekvens",
@@ -23,7 +23,7 @@
     "Inverter model": "Växelriktarmodell",
     "Inverter serial number": "Växelriktarens serienummer",
     "Inverter rated power": "Växelriktarens märkeffekt",
-    "Inverter status": "Växelriktarstatus",
+    "Inverter status": "Växelriktarens status",
     "Grid import": "Import från elnätet",
     "Grid export": "Export till elnätet",
     "Daily grid import": "Daglig import",
@@ -36,5 +36,7 @@
     "Self-sufficiency ratio": "Självförsörjningsgrad",
     "Inverter efficiency": "Växelriktarens verkningsgrad",
     "No error": "Inget fel",
-    "Inverter error code": "Växelriktarens felkod"
+    "Inverter error code": "Växelriktarens felkod",
+    "Night standby": "Nattviloläge",
+    "Communication error": "Kommunikationsfel"
 }

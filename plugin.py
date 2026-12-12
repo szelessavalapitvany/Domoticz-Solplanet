@@ -28,6 +28,7 @@ Version: 0.1.0 (2026-12-09) - see history.txt for versions history
 		<param field="Password" label="Password" width="200px" required="false" default=""/>
 		<param field="Mode1" label="Inverter IP Address" width="200px" required="true" default="" />
 		<param field="Mode2" label="Inverter port" width="60px" required="true" default="8484"/>
+		<param field="Mode3" label="Alternative P1 Smart Meter IDX / Alternatív P1 okosmérő IDX" width="60px" required="false" default=""/>
 		<param field="Mode5" label="Update cycle minutes / Frissítési ciklus perc" width="20px" required="true" default="1"/>
 		<param field="Mode6" label="Logging Level" width="200px">
 			<options>
@@ -137,7 +138,6 @@ class BasePlugin:
 		if 2 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Daily solar production"), Unit=2, Type=243, Subtype=31, Options={"Custom": "1;kWh"}, Used=1).Create()
 			devicecreated.append(deviceparam(2, 0, "0"))
-			self.addfavorite(Devices[2].ID)
 
 		# Inverter measurements | Inverter mérési adatok
 		if 3 not in Devices:
@@ -230,6 +230,7 @@ class BasePlugin:
 		if 27 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Grid export"), Unit=27, Type=243, Subtype=29, Switchtype=4, Used=1).Create()
 			devicecreated.append(deviceparam(27, 0, "0;0"))
+			self.addfavorite(Devices[27].ID)
 		if 28 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Daily grid import"), Unit=28, Type=243, Subtype=31, Options={"Custom": "1;kWh"}, Used=1).Create()
 			devicecreated.append(deviceparam(28, 0, "0"))
@@ -253,9 +254,11 @@ class BasePlugin:
 		if 34 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Self-consumption ratio"), Unit=34, Type=243, Subtype=31, Options={"Custom": "1;%"}, Used=1).Create()
 			devicecreated.append(deviceparam(34, 0, "0"))
+			self.addfavorite(Devices[34].ID)
 		if 35 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Self-sufficiency ratio"), Unit=35, Type=243, Subtype=31, Options={"Custom": "1;%"}, Used=1).Create()
 			devicecreated.append(deviceparam(35, 0, "0"))
+			self.addfavorite(Devices[35].ID)
 
 		# Inverter efficiency | Inverter hatásfoka
 		if 36 not in Devices:
@@ -290,13 +293,44 @@ class BasePlugin:
 
 			self.nextupdate = self.now + timedelta(minutes=self.Frissitesiciklus)
 
+			self.inverter_data = {}
+
 			if not self.inverter_serial:
 				self.findInverter()
 
 			if self.inverter_serial:
 				self.readInverter()
+
+			# Handle unavailable inverter | Nem elérhető inverter kezelése
+			if not self.inverter_data:
+				self.inverterUnavailable()
+
+			# Read meter independently | Fogyasztásmérő független lekérdezése
+			if Parameters["Mode3"].strip() or self.inverter_serial:
 				self.readMeter()
 
+
+	def isNight(self):
+
+		data = DomoticzAPI("type=command&param=getSunRiseSet")
+
+		if not data:
+			return False
+
+		try:
+
+			now = datetime.now().time()
+
+			sunrise = datetime.strptime(data["Sunrise"], "%H:%M").time()
+			sunset = datetime.strptime(data["Sunset"], "%H:%M").time()
+
+			return now < sunrise or now >= sunset
+
+		except (KeyError, ValueError, TypeError) as e:
+
+			Domoticz.Error("Invalid sunrise or sunset data | Érvénytelen napkelte vagy napnyugta adat: {}".format(e))
+
+		return False
 
 	def findInverter(self):
 
@@ -323,9 +357,36 @@ class BasePlugin:
 
 				return True
 
-		Domoticz.Error("No inverter found | Nem található inverter")
+		Domoticz.Debug("No inverter found | Nem található inverter")
 
 		return False
+
+	def inverterUnavailable(self):
+
+		if self.isNight():
+
+			# Night standby | Éjszakai készenlét
+			self.inverter_data = {"pac": 0}
+
+			# Preserve cumulative energy | Kumulált energia megőrzése
+			energy = Devices[1].sValue.split(";")[1]
+
+			self.UpdateDevice(1, 0, "0;" + energy)
+
+			# Reset instantaneous measurements | Pillanatnyi mérések nullázása
+			for unit in (6, 7, 12, 13, 14, 17, 18, 19, 20, 21, 36):
+				self.UpdateDevice(unit, 0, 0)
+
+			self.UpdateDevice(25, 1, self.tl.t("Night standby"))
+
+		else:
+
+			# Daytime communication error | Nappali kommunikációs hiba
+			self.inverter_data = {}
+
+			self.UpdateDevice(25, 4, self.tl.t("Communication error"))
+
+			Domoticz.Error("Unable to read inverter data | Az inverter adatai nem olvashatók")
 
 
 	def readInverter(self):
@@ -421,14 +482,73 @@ class BasePlugin:
 
 		else:
 
-			Domoticz.Error("Unable to read inverter data | Az inverter adatai nem olvashatók")
+			Domoticz.Debug("Unable to read inverter data | Az inverter adatai nem olvashatók")
 
+
+	def readP1Meter(self):
+
+		idx = Parameters["Mode3"].strip()
+
+		data = DomoticzAPI("type=command&param=getdevices&rid=" + idx)
+
+		if not data or not data.get("result"):
+
+			Domoticz.Error("Unable to read P1 meter | A P1 mérő adatai nem olvashatók")
+			return None
+
+		device = data["result"][0]
+
+		# Check device type | Eszköztípus ellenőrzése
+		if device.get("Type") != "P1 Smart Meter" or device.get("SubType") != "Energy":
+
+			Domoticz.Error("Invalid P1 meter device type | Érvénytelen P1 mérő eszköztípus: " + idx)
+			return None
+
+		# Check device availability | Eszköz elérhetőségének ellenőrzése
+		if device.get("HaveTimeout") or device.get("HardwareDisabled"):
+
+			Domoticz.Error("P1 meter unavailable | A P1 mérő nem elérhető: " + idx)
+			return None
+
+		try:
+
+			import_power = float(device["Usage"].split()[0])
+			export_power = float(device["UsageDeliv"].split()[0])
+
+			total_import = float(device["Counter"])
+			total_export = float(device["CounterDeliv"])
+
+			daily_import = float(device["CounterToday"].split()[0])
+			daily_export = float(device["CounterDelivToday"].split()[0])
+
+			# Convert to Solplanet data format | Átalakítás Solplanet adatformátumra
+			meterdata = {
+				"pac": import_power - export_power,
+				"iet": total_import * 10,
+				"oet": total_export * 10,
+				"itd": daily_import * 100,
+				"otd": daily_export * 100
+			}
+
+			self.WriteLog("P1 meter data | P1 mérő adatai: " + json.dumps(meterdata), "Verbose")
+
+			return meterdata
+
+		except (KeyError, ValueError, TypeError, IndexError) as e:
+
+			Domoticz.Error("Invalid P1 meter data | Érvénytelen P1 mérő adatok: {}".format(e))
+
+		return None
 
 	def readMeter(self):
 
 		self.meter_data = {}
 
-		data = SolplanetAPI("getdevdata.cgi?device=3&sn=" + parse.quote(self.inverter_serial))
+		# Select energy meter source | Fogyasztásmérő adatforrásának kiválasztása
+		if Parameters["Mode3"].strip():
+			data = self.readP1Meter()
+		else:
+			data = SolplanetAPI("getdevdata.cgi?device=3&sn=" + parse.quote(self.inverter_serial))
 
 		if data is not None:
 
@@ -471,7 +591,9 @@ class BasePlugin:
 
 		else:
 
-			Domoticz.Error("Unable to read meter data | A fogyasztásmérő adatai nem olvashatók")
+			if Parameters["Mode3"].strip() or not self.isNight():
+
+				Domoticz.Error("Unable to read meter data | A fogyasztásmérő adatai nem olvashatók")
 
 	def calculateEnergy(self):
 
@@ -628,7 +750,7 @@ def SolplanetAPI(APICall):
 
 	except Exception as e:
 
-		Domoticz.Error("Error calling '{}' | {}".format(url, e))
+		Domoticz.Debug("Error calling '{}' | {}".format(url, e))
 
 	return resultJson
 

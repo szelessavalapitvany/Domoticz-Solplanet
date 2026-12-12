@@ -1,6 +1,6 @@
 {
-    "Solar production": "Výroba fotovoltaiky",
-    "Daily solar production": "Denní výroba",
+    "Solar production": "Solární výroba",
+    "Daily solar production": "Denní solární výroba",
     "Inverter temperature": "Teplota střídače",
     "Inverter operating hours": "Provozní hodiny střídače",
     "Network frequency": "Frekvence sítě",
@@ -26,15 +26,17 @@
     "Inverter status": "Stav střídače",
     "Grid import": "Odběr ze sítě",
     "Grid export": "Dodávka do sítě",
-    "Daily grid import": "Denní odběr",
-    "Daily grid export": "Denní dodávka",
-    "Grid import power": "Příkon ze sítě",
-    "Grid export power": "Výkon dodávaný do sítě",
+    "Daily grid import": "Denní odběr ze sítě",
+    "Daily grid export": "Denní dodávka do sítě",
+    "Grid import power": "Odebíraný výkon",
+    "Grid export power": "Dodávaný výkon",
     "Instantaneous consumption": "Okamžitá spotřeba",
     "Instantaneous self-consumption": "Okamžitá vlastní spotřeba",
-    "Self-consumption ratio": "Podíl vlastní spotřeby",
+    "Self-consumption ratio": "Míra vlastní spotřeby",
     "Self-sufficiency ratio": "Míra soběstačnosti",
     "Inverter efficiency": "Účinnost střídače",
     "No error": "Bez chyby",
-    "Inverter error code": "Chybový kód střídače"
+    "Inverter error code": "Kód chyby střídače",
+    "Night standby": "Noční pohotovostní režim",
+    "Communication error": "Chyba komunikace"
 }

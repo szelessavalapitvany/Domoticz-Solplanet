@@ -1,6 +1,6 @@
 {
     "Solar production": "Zonneproductie",
-    "Daily solar production": "Dagproductie",
+    "Daily solar production": "Dagelijkse zonneproductie",
     "Inverter temperature": "Omvormertemperatuur",
     "Inverter operating hours": "Bedrijfsuren omvormer",
     "Network frequency": "Netfrequentie",
@@ -28,13 +28,15 @@
     "Grid export": "Teruglevering",
     "Daily grid import": "Dagelijkse netafname",
     "Daily grid export": "Dagelijkse teruglevering",
-    "Grid import power": "Afgenomen vermogen",
-    "Grid export power": "Teruggeleverd vermogen",
+    "Grid import power": "Afnamevermogen",
+    "Grid export power": "Terugleververmogen",
     "Instantaneous consumption": "Actueel verbruik",
     "Instantaneous self-consumption": "Actueel eigen verbruik",
-    "Self-consumption ratio": "Eigenverbruikspercentage",
+    "Self-consumption ratio": "Percentage eigen verbruik",
     "Self-sufficiency ratio": "Zelfvoorzieningsgraad",
     "Inverter efficiency": "Rendement omvormer",
     "No error": "Geen fout",
-    "Inverter error code": "Foutcode omvormer"
+    "Inverter error code": "Foutcode omvormer",
+    "Night standby": "Nachtstand-by",
+    "Communication error": "Communicatiefout"
 }

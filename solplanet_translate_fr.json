@@ -1,6 +1,6 @@
 {
     "Solar production": "Production solaire",
-    "Daily solar production": "Production quotidienne",
+    "Daily solar production": "Production solaire quotidienne",
     "Inverter temperature": "Température de l’onduleur",
     "Inverter operating hours": "Heures de fonctionnement de l’onduleur",
     "Network frequency": "Fréquence du réseau",
@@ -19,7 +19,7 @@
     "MPPT 2 current": "Courant MPPT 2",
     "MPPT 1 power": "Puissance MPPT 1",
     "MPPT 2 power": "Puissance MPPT 2",
-    "Total DC power": "Puissance CC totale",
+    "Total DC power": "Puissance DC totale",
     "Inverter model": "Modèle de l’onduleur",
     "Inverter serial number": "Numéro de série de l’onduleur",
     "Inverter rated power": "Puissance nominale de l’onduleur",
@@ -33,8 +33,10 @@
     "Instantaneous consumption": "Consommation instantanée",
     "Instantaneous self-consumption": "Autoconsommation instantanée",
     "Self-consumption ratio": "Taux d’autoconsommation",
-    "Self-sufficiency ratio": "Taux d’autonomie",
+    "Self-sufficiency ratio": "Taux d’autoproduction",
     "Inverter efficiency": "Rendement de l’onduleur",
     "No error": "Aucune erreur",
-    "Inverter error code": "Code d’erreur de l’onduleur"
+    "Inverter error code": "Code d’erreur de l’onduleur",
+    "Night standby": "Veille nocturne",
+    "Communication error": "Erreur de communication"
 }

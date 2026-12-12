@@ -1,6 +1,6 @@
 {
     "Solar production": "Produkcja fotowoltaiczna",
-    "Daily solar production": "Produkcja dzienna",
+    "Daily solar production": "Dzienna produkcja fotowoltaiczna",
     "Inverter temperature": "Temperatura falownika",
     "Inverter operating hours": "Czas pracy falownika",
     "Network frequency": "Częstotliwość sieci",
@@ -26,15 +26,17 @@
     "Inverter status": "Stan falownika",
     "Grid import": "Pobór z sieci",
     "Grid export": "Oddawanie do sieci",
-    "Daily grid import": "Dzienny pobór",
-    "Daily grid export": "Dzienne oddawanie",
+    "Daily grid import": "Dzienny pobór z sieci",
+    "Daily grid export": "Dzienne oddawanie do sieci",
     "Grid import power": "Moc pobierana",
     "Grid export power": "Moc oddawana",
     "Instantaneous consumption": "Chwilowe zużycie",
     "Instantaneous self-consumption": "Chwilowa autokonsumpcja",
     "Self-consumption ratio": "Wskaźnik autokonsumpcji",
-    "Self-sufficiency ratio": "Wskaźnik samowystarczalności",
+    "Self-sufficiency ratio": "Stopień samowystarczalności",
     "Inverter efficiency": "Sprawność falownika",
-    "No error": "Brak błędu",
-    "Inverter error code": "Kod błędu falownika"
+    "No error": "Brak błędów",
+    "Inverter error code": "Kod błędu falownika",
+    "Night standby": "Nocny tryb czuwania",
+    "Communication error": "Błąd komunikacji"
 }

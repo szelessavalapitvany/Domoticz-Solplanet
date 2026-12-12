@@ -36,5 +36,7 @@
     "Self-sufficiency ratio": "Self-sufficiency ratio",
     "Inverter efficiency": "Inverter efficiency",
     "No error": "No error",
-    "Inverter error code": "Inverter error code"
+    "Inverter error code": "Inverter error code",
+    "Night standby": "Night standby",
+    "Communication error": "Communication error"
 }

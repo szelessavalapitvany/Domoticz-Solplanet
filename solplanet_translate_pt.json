@@ -1,6 +1,6 @@
 {
     "Solar production": "Produção solar",
-    "Daily solar production": "Produção diária",
+    "Daily solar production": "Produção solar diária",
     "Inverter temperature": "Temperatura do inversor",
     "Inverter operating hours": "Horas de funcionamento do inversor",
     "Network frequency": "Frequência da rede",
@@ -24,10 +24,10 @@
     "Inverter serial number": "Número de série do inversor",
     "Inverter rated power": "Potência nominal do inversor",
     "Inverter status": "Estado do inversor",
-    "Grid import": "Consumo da rede",
+    "Grid import": "Importação da rede",
     "Grid export": "Injeção na rede",
-    "Daily grid import": "Consumo diário da rede",
-    "Daily grid export": "Injeção diária na rede",
+    "Daily grid import": "Importação diária",
+    "Daily grid export": "Injeção diária",
     "Grid import power": "Potência importada",
     "Grid export power": "Potência injetada",
     "Instantaneous consumption": "Consumo instantâneo",
@@ -35,6 +35,8 @@
     "Self-consumption ratio": "Taxa de autoconsumo",
     "Self-sufficiency ratio": "Taxa de autossuficiência",
     "Inverter efficiency": "Eficiência do inversor",
-    "No error": "Sem erro",
-    "Inverter error code": "Código de erro do inversor"
+    "No error": "Sem erros",
+    "Inverter error code": "Código de erro do inversor",
+    "Night standby": "Modo de espera noturno",
+    "Communication error": "Erro de comunicação"
 }
