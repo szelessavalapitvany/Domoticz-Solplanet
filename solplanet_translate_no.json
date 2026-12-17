@@ -1,6 +1,8 @@
 {
     "Solar production": "Solcelleproduksjon",
     "Daily solar production": "Daglig solcelleproduksjon",
+    "Monthly solar production": "Månedlig solproduksjon",
+    "Annual solar production": "Årlig solproduksjon",
     "Inverter temperature": "Vekselrettertemperatur",
     "Inverter operating hours": "Vekselretterens driftstimer",
     "Network frequency": "Nettfrekvens",

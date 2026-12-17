@@ -1,6 +1,8 @@
 {
     "Solar production": "Aurinkosähkön tuotanto",
     "Daily solar production": "Päivittäinen aurinkosähkön tuotanto",
+    "Monthly solar production": "Kuukausittainen aurinkosähkön tuotanto",
+    "Annual solar production": "Vuosittainen aurinkosähkön tuotanto",
     "Inverter temperature": "Invertterin lämpötila",
     "Inverter operating hours": "Invertterin käyttötunnit",
     "Network frequency": "Verkkotaajuus",

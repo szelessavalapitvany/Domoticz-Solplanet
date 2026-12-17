@@ -1,6 +1,8 @@
 {
     "Solar production": "Production solaire",
     "Daily solar production": "Production solaire quotidienne",
+    "Monthly solar production": "Production solaire mensuelle",
+    "Annual solar production": "Production solaire annuelle",
     "Inverter temperature": "Température de l’onduleur",
     "Inverter operating hours": "Heures de fonctionnement de l’onduleur",
     "Network frequency": "Fréquence du réseau",

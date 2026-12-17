@@ -1,6 +1,8 @@
 {
     "Solar production": "Napelemes termelés",
     "Daily solar production": "Napi termelés",
+    "Monthly solar production": "Havi termelés",
+    "Annual solar production": "Éves termelés",
     "Inverter temperature": "Inverter hőmérséklete",
     "Inverter operating hours": "Inverter üzemórái",
     "Network frequency": "Hálózati frekvencia",

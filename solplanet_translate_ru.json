@@ -1,6 +1,8 @@
 {
     "Solar production": "Солнечная генерация",
     "Daily solar production": "Суточная солнечная генерация",
+    "Monthly solar production": "Месячная выработка солнечной энергии",
+    "Annual solar production": "Годовая выработка солнечной энергии",
     "Inverter temperature": "Температура инвертора",
     "Inverter operating hours": "Часы работы инвертора",
     "Network frequency": "Частота сети",

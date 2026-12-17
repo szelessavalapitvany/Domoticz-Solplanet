@@ -1,6 +1,8 @@
 {
     "Solar production": "光伏发电",
     "Daily solar production": "日发电量",
+    "Monthly solar production": "月度光伏发电量",
+    "Annual solar production": "年度光伏发电量",
     "Inverter temperature": "逆变器温度",
     "Inverter operating hours": "逆变器运行小时数",
     "Network frequency": "电网频率",

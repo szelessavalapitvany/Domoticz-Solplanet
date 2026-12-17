@@ -1,6 +1,8 @@
 {
     "Solar production": "太陽光発電",
     "Daily solar production": "日間発電量",
+    "Monthly solar production": "月間太陽光発電量",
+    "Annual solar production": "年間太陽光発電量",
     "Inverter temperature": "インバーター温度",
     "Inverter operating hours": "インバーター稼働時間",
     "Network frequency": "系統周波数",

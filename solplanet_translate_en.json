@@ -1,6 +1,8 @@
 {
     "Solar production": "Solar production",
     "Daily solar production": "Daily solar production",
+    "Monthly solar production": "Monthly solar production",
+    "Annual solar production": "Annual solar production",
     "Inverter temperature": "Inverter temperature",
     "Inverter operating hours": "Inverter operating hours",
     "Network frequency": "Network frequency",

@@ -1,6 +1,8 @@
 {
     "Solar production": "Zonneproductie",
     "Daily solar production": "Dagelijkse zonneproductie",
+    "Monthly solar production": "Maandelijkse zonneproductie",
+    "Annual solar production": "Jaarlijkse zonneproductie",
     "Inverter temperature": "Omvormertemperatuur",
     "Inverter operating hours": "Bedrijfsuren omvormer",
     "Network frequency": "Netfrequentie",
