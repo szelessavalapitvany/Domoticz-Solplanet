@@ -322,21 +322,37 @@ class BasePlugin:
 	def inverterUnavailable(self):
 
 		if not getattr(self, "inverter_payload_invalid", False) and self.isNight():
+
 			# Night standby, preserve counters | Éjszakai készenlét, számlálók megőrzése
 			self.inverter_data = {"pac": 0}
+
 			if 1 in Devices and len(Devices[1].sValue.split(";")) == 2:
 				self.UpdateDevice(1, 0, "0;" + Devices[1].sValue.split(";")[1])
+
+			# Reset instantaneous measurements | Pillanatnyi mérések nullázása
 			for unit in sorted(set((6, 7, 12, 13, 14, 17, 18, 19, 20, 21, 36)) | self.unsupported_units):
 				self.UpdateDevice(unit, 0, 0)
+
+			# Preserve last known values | Utolsó ismert értékek megőrzése
+			for unit in (2, 3, 4, 5, 8, 9, 10, 11, 15, 16, 22, 23, 24, 37, 38):
+				if unit in Devices and unit not in self.unsupported_units:
+					self.UpdateDevice(unit, Devices[unit].nValue, Devices[unit].sValue)
+
 			self.UpdateDevice(25, 1, self.tl.t("Night standby"))
+
 		else:
+
+			# Communication error | Kommunikációs hiba
 			self.inverter_data = {}
+
 			for unit in list(range(1, 22)) + [36]:
 				if unit in self.unsupported_units:
 					self.UpdateDevice(unit, 0, 0)
 				else:
 					self.MarkTimeout(unit)
+
 			self.UpdateDevice(25, 4, self.tl.t("Communication error"))
+
 			Domoticz.Error("Unable to read inverter data | Az inverter adatai nem olvashatók")
 
 	def findInverter(self):
