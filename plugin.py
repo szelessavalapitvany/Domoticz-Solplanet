@@ -1,12 +1,12 @@
 """
 Solplanet Inverter python plugin for Domoticz
 Author: szelessav,
-Version: 0.1.1 (2026-12-17) - see history.txt for versions history
+Version: 1.0.0 (2026-12-18) - see history.txt for versions history
 """
 """
-<plugin key="Solplanet_inverter" name="Solplanet Inverter" author="szelessav" version="0.1.1">
+<plugin key="Solplanet_inverter" name="Solplanet Inverter" author="szelessav" version="1.0.0">
 	<description>
-		<h2>Solplanet Inverter</h2><br/>
+		<h2>Solplanet Inverter Version: 1.0.0 (2026-12-18)</h2><br/>
 		Monitoring Solplanet inverters using the local HTTP API without cloud services.<br/>
 		Solplanet inverterek monitorozása helyi HTTP API használatával, felhőszolgáltatás nélkül.
 		<br/><br/>
@@ -620,9 +620,22 @@ class BasePlugin:
 
 		else:
 
-			for unit in range(26, 36):
+			night = self.isNight()
+
+			# Grid measurements unavailable | Hálózati mérési adatok nem elérhetők
+			for unit in range(26, 33):
 				self.MarkTimeout(unit)
-			if not self.external_valid or not self.isNight():
+
+			# Night standby without solar production or battery storage | Éjszakai készenlét napelemes termelés és akkumulátoros tárolás nélkül
+			if night and self.inverter_data and self.inverter_data.get("pac") == 0 and self.additional_power == 0 and self.external_valid and Parameters.get("Mode4", "No") != "Yes":
+				for unit in (33, 34, 35):
+					self.UpdateDevice(unit, 0, 0)
+			else:
+				for unit in (33, 34, 35):
+					self.MarkTimeout(unit)
+
+			# Communication error logging | Kommunikációs hibák naplózása
+			if not self.external_valid or not night:
 				Domoticz.Error("Unable to read meter data | A fogyasztásmérő adatai nem olvashatók")
 
 	def calculateEnergy(self):
